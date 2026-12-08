@@ -7,3 +7,7 @@ Purpose: five existing computers reachable through independent official and self
 Start with [operating standard](standards/OPERATING.md), [onboarding](runbooks/ONBOARDING.md), [Windows recovery](runbooks/WINDOWS-NPM.md), and [fleet baseline](evidence/2026-12-08.md).
 
 Always-on means automatic start and bounded recovery when the machine is powered, connected and the required user session exists; it is not a guarantee of uninterrupted connectivity. Do not copy credentials or auto-approve device authorization. Never restart a healthy device just to test recovery.
+
+## New-device entry point
+
+Read [addnewdevice.md](addnewdevice.md) first for every new device. It is the canonical deployment entry point; linked runbooks and acceptance evidence define verified steps and outstanding gates.

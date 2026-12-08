@@ -8,3 +8,5 @@
 - Store no OAuth tokens, device sessions, private keys, passwords, production configuration or raw logs here. Review and redact source before import.
 - Pin validated release versions; mark candidates and unverified steps clearly. Do not claim PASS without live evidence.
 - New deployment: use local approved authorization, confirm both channels separately, verify identity and scoped read-only operations, then approve startup/recovery tests. Keep uninstall and revocation available.
+
+- For every new device, begin with [addnewdevice.md](addnewdevice.md); preserve its verified/unverified distinction and local consent requirements.
