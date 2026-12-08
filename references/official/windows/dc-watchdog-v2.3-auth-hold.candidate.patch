@@ -1,0 +1,14 @@
+--- a/references/official/windows/dc-watchdog-v2.3.reference.txt
++++ b/references/official/windows/dc-watchdog-v2.3.reference.txt
+@@ -36,0 +37,4 @@
++        # V4.2: an authorization hold survives a watchdog restart.
++        if (Test-Path -LiteralPath $AuthHold) {
++            Start-Sleep -Seconds 30; continue
++        }
+@@ -52,4 +56,2 @@
+-            Write-Log 'AUTH_REQUIRED SAFE_HOLD; no automatic restart until session file changes'
+-            while ((Get-SessionStamp) -le $stamp) { Start-Sleep -Seconds 30 }
+-            Remove-Item $AuthHold -Force -ErrorAction SilentlyContinue
+-            Write-Log 'session file changed; leaving AUTH_REQUIRED hold'
++            Write-Log 'AUTH_REQUIRED SAFE_HOLD; local authorization and explicit hold clearance required'
++            Start-Sleep -Seconds 30
