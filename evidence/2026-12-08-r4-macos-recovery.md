@@ -77,3 +77,12 @@ No computer, Chrome, self-hosted agent, or gateway restart.
   Durable rollback files remain available. No rollback was necessary.
 - Activation and initial handshake are not full reboot, network-loss,
   revocation or 24h stability acceptance. Windows gates remain unchanged.
+
+## China Mac command regression
+
+Initial official call 6f91dabb-02ac-4766-899f-67c0d2c34c2b terminated
+with device-response timeout. Later read-only hostname command PID 99849
+returned AdeMacBook-Pro.local and completed with exit 0 in 0.24s.
+No second supervisor restart, no reauthorization, no command replay
+while pending. Both Mac deployments now have actual command receipts.
+The original transient timeout cause was not conclusively established.
