@@ -26,3 +26,29 @@ Status: candidate only; production not deployed.
   isolated checks 7/7. Task registration succeeded but start result 1 under
   Restricted execution policy; task disabled. PairDoll previous task
   registration denial remains. No policy relaxation or alternate path.
+
+## Release preflight — 20:19 +0800
+
+Both final candidate variants passed three additional isolated storage cases:
+corrupt previous state, hold-marker write failure with valid state, and
+state-write failure with surviving marker. Six cases passed; simultaneous
+failure of both durable stores is not certified. No actual authorization
+was revoked. No production service was restarted.
+
+Both devices have local durable copies at
+~/Library/Application Support/AICC/dc-release-archives/V4.2-R4-20261208
+with two rollback files, two candidate files and a SHA256 manifest.
+All eight files matched the expected hashes at copy time.
+Status STAGED_NOT_ACTIVATED. Do not treat staging as a deployment.
+
+007 official scheduled task remains Disabled with last result 1.
+007 and PairDoll effective PowerShell execution policy is Restricted;
+MachinePolicy, UserPolicy and CurrentUser policy are Undefined.
+Node executable signature is Valid on both, which does not authorize
+the watchdog scripts. Do not change policy or retry a denied registration
+without the applicable local authorization. Existing service identities
+and working channels are unchanged.
+
+Fleet point-in-time status: official 5/5 Online, BYL 5/5 reachable.
+Signed health attestation and actual full-fleet lifecycle recovery remain
+separate release gates.
