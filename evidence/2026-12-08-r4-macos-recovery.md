@@ -52,3 +52,28 @@ and working channels are unchanged.
 Fleet point-in-time status: official 5/5 Online, BYL 5/5 reachable.
 Signed health attestation and actual full-fleet lifecycle recovery remain
 separate release gates.
+
+## Controlled Mac production activation — 20:25–20:27 +0800
+
+Owner directed resolving the Mac runtime gate first. On each Mac, verified
+candidate and rollback hashes, absence of authorization hold, and no active
+official terminal sessions before installing the two files atomically with
+existing file modes. Sent SIGTERM only to the existing official launchd job
+com.aicc.desktop-commander-remote; KeepAlive restarted the supervisor.
+No computer, Chrome, self-hosted agent, or gateway restart.
+
+- US Mac mini: prior supervisor 1253/child 1265; new supervisor 69083/child
+  69084. New runtime started 12:25:31.828Z, READY 12:25:39.079Z (7.251s).
+  Official hostname PID 69148 completed exit 0. BYL continued executing.
+  Deployment record ACTIVATED_VALIDATED.
+- China Mac: prior supervisor 84606/child 84614; new supervisor 98524/child
+  98526. New runtime started 12:26:22.082Z, READY 12:27:01.853Z (39.771s).
+  Official list Online; original official hostname call
+  6f91dabb-02ac-4766-899f-67c0d2c34c2b still pending at last retrieval.
+  Do not replay. BYL continued executing.
+  Deployment record ACTIVATED_READY_HOSTNAME_PENDING.
+- Both production file hashes match the respective final candidate hashes
+  recorded above. Old supervisor/child PIDs were absent on readback.
+  Durable rollback files remain available. No rollback was necessary.
+- Activation and initial handshake are not full reboot, network-loss,
+  revocation or 24h stability acceptance. Windows gates remain unchanged.
