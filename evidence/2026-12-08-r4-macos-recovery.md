@@ -104,3 +104,26 @@ Syntax errors 0; SHA256
 203D8C31F5FCB7BF7174F8C58347D03A3A8B019EB6B0CD526EC03103CDE1427A.
 No task registration retried, no candidate executed. Normal local owner
 authorization is still required; no privilege or execution policy bypass.
+
+## Windows local authorization completed — 21:29 +0800
+
+Owner completed normal local authorization on 007 and PairDoll.
+007 CurrentUser RemoteSigned, official task BYL-Official-DC-AlwaysOn-007
+Running, limited interactive, watchdog startup 20:40:17, persisted session
+valid, original official PID 3652 retained, no duplicate.
+PairDoll CurrentUser RemoteSigned, task BYL-Official-DC-AlwaysOn-PairDoll
+Running, watchdog startup 21:28:24, persisted session valid, original
+official PID 7440 retained, no duplicate.
+Both startup/logon task configurations are present. Actual machine reboot
+has not been performed. At 21:29 official 5/5 Online, BYL 5/5 reachable.
+
+Original Windows DesktopCommanderRemote remains Running. Existing action
+uses a legacy process-level execution-policy override. Current effective
+policy Restricted. No change to existing task or production script.
+Adapted 007 candidate only for original launcher/log paths, parsed with
+zero errors. Candidate SHA256
+FC93FC01B3D2336F93C0270A61498D9E90AD9BDB52355D22B5CB0239CF77474F.
+Verified original and candidate backup copies at
+D:/ai/_system/desktop-commander/release-archives/V4.2-R4-20261208.
+Status STAGED_NOT_ACTIVATED. Local normal authorization and controlled
+task activation without legacy override remain pending.
