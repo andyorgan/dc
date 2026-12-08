@@ -1,0 +1,32 @@
+--- a/desktop-commander-supervisor-v2.mjs
++++ b/desktop-commander-supervisor-v2.mjs
+@@ -11,0 +12,2 @@
++const AUTH_HOLD = join(APP, 'desktop-commander-auth-required');
++let holdTimer = null;
+@@ -62,0 +65 @@
++  if (authRequired) return;
+@@ -75,0 +79 @@
++  if (authRequired) return;
+@@ -76,0 +81,2 @@
++  try { writeFileSync(AUTH_HOLD, 'AUTH_REQUIRED\n', {mode:0o600, flag:'wx'}); } catch (e) { if(e.code !== 'EEXIST') console.error('[SUPERVISOR] auth hold marker unavailable; local recovery required'); }
++  if (!holdTimer) holdTimer = setInterval(() => writeState(), HEALTH_MS);
+@@ -78,0 +85 @@
++  if (child) { try { child.kill('SIGTERM'); } catch {} }
+@@ -128 +135 @@
+-  restartTimer.unref();
++  // Keep the intended bounded child restart delay alive.
+@@ -131 +138 @@
+-  if (stopping || child) return;
++  if (stopping || child || authRequired) return;
+@@ -151 +158 @@
+-  clearInterval(healthTimer); clearTimeout(restartTimer);
++  clearInterval(healthTimer); clearTimeout(restartTimer); clearInterval(holdTimer);
+@@ -170,2 +177,6 @@
+-writeState();
+-startChild();
++let priorHold = false;
++try { readFileSync(AUTH_HOLD); priorHold = true; }
++catch (e) { if (e.code !== 'ENOENT') priorHold = true; }
++try { const prior = JSON.parse(readFileSync(STATE,'utf8')); if(prior.authRequired || prior.remoteState === 'AUTH_REQUIRED') priorHold = true; }
++catch (e) { if(e.code !== 'ENOENT') priorHold = true; }
++if (priorHold) markAuthRequired('persistent-local-hold'); else { writeState(); startChild(); }
