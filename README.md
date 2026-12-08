@@ -1,2 +1,9 @@
-# dc
-Andy DC Infrastructure Standard: approved deployment and recovery runbooks
+# Andy DC Infrastructure Standard V1.0
+
+Status: INITIAL BASELINE — 2026-12-08. Not yet a fully validated release.
+
+Purpose: five existing computers reachable through independent official and self-hosted DC channels, with repeatable onboarding of authorized new computers. This private repository is the canonical documentation and approved deployment asset center. Existing source repositories and production endpoints stay unchanged until a separately approved migration.
+
+Start with [operating standard](standards/OPERATING.md), [onboarding](runbooks/ONBOARDING.md), [Windows recovery](runbooks/WINDOWS-NPM.md), and [fleet baseline](evidence/2026-12-08.md).
+
+Always-on means automatic start and bounded recovery when the machine is powered, connected and the required user session exists; it is not a guarantee of uninterrupted connectivity. Do not copy credentials or auto-approve device authorization. Never restart a healthy device just to test recovery.
