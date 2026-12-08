@@ -86,3 +86,21 @@ returned AdeMacBook-Pro.local and completed with exit 0 in 0.24s.
 No second supervisor restart, no reauthorization, no command replay
 while pending. Both Mac deployments now have actual command receipts.
 The original transient timeout cause was not conclusively established.
+
+## Windows authorization handoff
+
+007 task BYL-Official-DC-AlwaysOn-007 remains Disabled after exit 1;
+interactive effective execution policy Restricted. Prepared candidate and
+installed script hash 4E23848AF0B9DEDF8D0BBE054A0560B1B335DAF287F2AA143A1AFF7378D2EEF7.
+No execution policy change made remotely.
+
+PairDoll formal BYL session runs as LOCAL SERVICE in session 0 (Restricted);
+official interactive Administrator session 1 reports RemoteSigned.
+Prior task registration denial remains. Existing official fixed launcher
+and original watchdog retained. Adapted the previously tested 007 candidate
+only for the existing global launcher path, stored as
+%LOCALAPPDATA%/BYL-Official-DC-AlwaysOn/dc-watchdog-v42.candidate.ps1.
+Syntax errors 0; SHA256
+203D8C31F5FCB7BF7174F8C58347D03A3A8B019EB6B0CD526EC03103CDE1427A.
+No task registration retried, no candidate executed. Normal local owner
+authorization is still required; no privilege or execution policy bypass.
