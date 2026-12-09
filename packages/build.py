@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parent
 out = root.parent / "dist" / "r5"
 out.mkdir(parents=True, exist_ok=True)
 tracks = {
-    "official-macos": ["README.md", "manifest.json", "supervisor.mjs", "watchdog.sh", "package.json", "package-lock.json"],
+    "official-macos": ["README.md", "manifest.json", "supervisor.mjs", "watchdog.sh", "package.json", "package-lock.json", "render-launchagents.py"],
     "official-windows": ["README.md", "manifest.json", "watchdog.ps1"],
     "byl-macos": ["README.md", "manifest.json"],
     "byl-windows": ["README.md", "manifest.json"],

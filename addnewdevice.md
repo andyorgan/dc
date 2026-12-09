@@ -96,7 +96,7 @@ A periodic watchdog may be idle at the instant of inspection. Check its schedule
 
 Reuse the existing formal BYL OAuth MCP deployment/enrollment workflow and approved platform packages. Do not create a replacement authorization protocol, transfer keys between devices, expand tool permissions, or enroll without the local owner's approval.
 
-The historical source paths and commit reference are in [SOURCE-INVENTORY.md](references/SOURCE-INVENTORY.md). The current production deployment artifacts and exact clean-device installation/enrollment commands still need verified import; this is a release blocker, not a reason to run unverified commands.
+The historical source paths and commit reference are in [SOURCE-INVENTORY.md](references/SOURCE-INVENTORY.md). The canonical portable Agent source was located in beyourlovercom/aicontrolcenter and isolated tests passed 15/15. The current approved signed artifact and exact clean-device enrollment/rollback procedure are still unverified. The source-bundle generator invocation was blocked by the tool safety check; do not retry by another route. See [R5 follow-up](evidence/2026-12-09-r5-followup.md). This is a release blocker, not a reason to run unverified commands.
 
 After authorized enrollment, check registration and a real permitted hostname/read-only operation via formal OAuth. Record device identity, allowed tool scope, signature/attestation result where supported, and revocation path. The official and self-hosted connections must remain independent.
 
