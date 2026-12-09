@@ -1,7 +1,7 @@
 # Add New Device — Andy DC Infrastructure Standard V1.0
 
 **Canonical entry point:** `andyorgan/dc/addnewdevice.md`  
-**Status:** deployment runbook / known-good Windows installation procedure; full cross-platform, fresh-device acceptance pending. Updated 2026-12-08.
+**Status:** R5 release candidates and reference bundles; full fresh-device acceptance pending. Updated 2026-12-09. See [R5 package catalog](packages/README.md).
 
 ## 0. Start here
 
@@ -77,7 +77,7 @@ Review logs locally and redact credentials before sharing.
 
 ## 3. Official DC — macOS
 
-Use the publisher's documented installation for the intended local user. Existing Mac baseline is 0.2.51; do not assume Windows 0.3.5 is the approved Mac release. Complete publisher enrollment and verify official Online plus real hostname. A clean Mac install command and approved portable supervisor package are not yet validated in this repository.
+Use the publisher's documented installation for the intended local user. Existing Mac baseline is 0.2.51; do not assume Windows 0.3.5 is the approved Mac release. Complete publisher enrollment and verify official Online plus real hostname. The R5 macOS candidate is in [packages/official-macos](packages/official-macos/README.md). Source syntax and isolated persistent-hold checks are recorded; activation remains gated.
 
 Existing Mac source and launchd references are recorded in [SOURCE-INVENTORY.md](references/SOURCE-INVENTORY.md). The two production supervisors differ in hash; do not overwrite either with the other.
 
@@ -102,7 +102,7 @@ After authorized enrollment, check registration and a real permitted hostname/re
 
 ## 5. Always-on setup
 
-- Windows: original YST official DC uses the V2.3 watchdog and current-user Interactive/Limited scheduled task. [Original reference](references/official/windows/dc-watchdog-v2.3.reference.txt) is source evidence, not an executable installer. Use a reviewed, approved copy with local user paths. Keep one remote instance, preserve session, and pause on authorization failure. PairDoll task registration was denied (0x80070005); do not work around the denial. 007 official DC permanent installation/task is pending.
+- Windows: original YST official DC uses the V2.3 watchdog and current-user Interactive/Limited scheduled task. [Original reference](references/official/windows/dc-watchdog-v2.3.reference.txt) is source evidence, not an executable installer. Use a reviewed, approved copy with local user paths. Keep one remote instance, preserve session, and pause on authorization failure. R4 later completed locally authorized task registration on PairDoll and 007, and YST V4.2 activation. The prior denial was resolved by the local owner, not bypassed. See [R4 evidence](evidence/2026-12-08-r4-macos-recovery.md).
 - macOS: reuse the existing reviewed per-user launchd supervisor/watchdog mechanism after the approved sources are reconciled. Preserve current permissions and auth hold. No automatic authorization-window loops.
 - Both platforms: confirm expected user, startup target, duplicate protection, bounded recovery, authorization hold, rollback and revocation. Test recovery only on an approved test environment or in an agreed maintenance window. No healthy production device restart.
 
@@ -118,4 +118,4 @@ Follow [NEW-DEVICE-CHECKLIST.md](runbooks/NEW-DEVICE-CHECKLIST.md) and [OPERATIN
 
 Record the date, exact versions and observed results. Online/reachable alone is not full PASS. Current fleet evidence: [2026-12-08](evidence/2026-12-08-r3-r6.md).
 
-**Release status:** this file is the permanent entry point. Windows official installation has real recovery evidence; Mac official portable package, both self-hosted deployment packages, all startup/recovery gates and a fresh-device rehearsal remain pending. Update this document as each approved command and package is actually validated. Do not label this an all-platform one-click installer yet.
+**Release status:** this file is the permanent entry point. R4 existing fleet deployment gates are recorded; no forced reboot test. R5 official Mac and Windows candidate sources are in packages/, with separate blocked self-hosted source references. Do not install a candidate or reference bundle as an approved release. Complete the release gates in the catalog before fresh-device activation. Existing fleet uptime does not establish fresh-device PASS.

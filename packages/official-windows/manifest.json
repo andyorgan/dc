@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "release": "V4.2-R5",
+  "platform": "official-windows",
+  "status": "CANDIDATE",
+  "production_approved": false,
+  "fresh_device_uat": false,
+  "contains_credentials": false
+}

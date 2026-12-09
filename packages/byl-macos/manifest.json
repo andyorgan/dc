@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "release": "V4.2-R5",
+  "platform": "byl-macos",
+  "status": "BLOCKED_REFERENCE_ONLY",
+  "production_approved": false,
+  "fresh_device_uat": false,
+  "contains_credentials": false
+}
