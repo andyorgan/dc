@@ -21,6 +21,9 @@ jobs:
     env:
       DESKTOP_COMMANDER_DISABLE_TELEMETRY: '1'
     steps:
+      - name: Preserve upstream LF on disposable CI runner
+        shell: bash
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
           submodules: true
