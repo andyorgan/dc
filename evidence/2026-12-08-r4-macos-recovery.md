@@ -127,3 +127,25 @@ Verified original and candidate backup copies at
 D:/ai/_system/desktop-commander/release-archives/V4.2-R4-20261208.
 Status STAGED_NOT_ACTIVATED. Local normal authorization and controlled
 task activation without legacy override remain pending.
+
+## YST-241030SSD (YBY Windows) final production activation — 2026-12-09
+
+Owner confirmed CurrentUser RemoteSigned on YST. Verified effective
+RemoteSigned, no MachinePolicy override, original V2.3 script hash
+D7B98F91B622ABD4D05941D7561E59A4E95597EC0F0C1CC2096EA6C25F03B565,
+candidate hash FC93FC01B3D2336F93C0270A61498D9E90AD9BDB52355D22B5CB0239CF77474F,
+and both rollback copies. The official remote process PID 14804 was
+confirmed live and preserved throughout activation.
+
+Task DesktopCommanderRemote was updated in-place: same Administrator
+interactive limited principal, existing boot/logon triggers, existing
+enabled state and retry settings. Action now runs
+D:/ai/_system/desktop-commander/dc-watchdog-v42.ps1 with no
+ExecutionPolicy Bypass. Old watchdog PID 860 exited; new task-launched
+watchdog PID 22136 is running. Exactly one official remote node PID
+14804 remains; no duplicate. Startup log:
+2026-12-09 09:11:31 V2.3 watchdog started; persisted_session=True.
+Actual official Desktop Commander hostname command returned YST-241030SSD,
+exit 0, 0.11s. Production activation PASS; rollback archive retained.
+No computer reboot, Chrome closure, official DC restart, or self-hosted
+agent/gateway restart was performed.
