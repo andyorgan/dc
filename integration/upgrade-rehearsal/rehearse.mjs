@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
-import {readFile,writeFile,mkdir,mkdtemp,rm,copyFile} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,mkdtemp,rm,copyFile,realpath} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {tmpdir} from 'node:os';
@@ -13,7 +13,7 @@ assert.equal(JSON.parse(await readFile(join(next,'package.json'),'utf8')).versio
 const require=createRequire(join(next,'package.json'));
 const {Client}=await import(pathToFileURL(require.resolve('@modelcontextprotocol/sdk/client/index.js')));
 const {StdioClientTransport}=await import(pathToFileURL(require.resolve('@modelcontextprotocol/sdk/client/stdio.js')));
-const work=await mkdtemp(join(tmpdir(),'dc-upgrade-fixture-'));
+const work=await realpath(await mkdtemp(join(tmpdir(),'dc-upgrade-fixture-')));
 const oldHome=join(work,'old-home'), nextHome=join(work,'candidate-home'), data=join(work,'data');
 const configPath=h=>join(h,'.claude-server-commander','config.json');
 const fixture=join(data,'fixture.txt');
@@ -29,7 +29,7 @@ async function smoke(root,home,stage){
   const catalog=await client.listTools();
   assert.ok(catalog.tools.some(x=>x.name==='read_file'));
   const r=await client.callTool({name:'read_file',arguments:{path:fixture}});
-  assert.notEqual(r.isError,true);
+  assert.notEqual(r.isError,true,stage+': '+JSON.stringify(r.content));
   assert.ok(JSON.stringify(r.content).includes('UPGRADE_FIXTURE_SENTINEL'));
   console.log(stage+' PASS',root===old?versions:'0.3.5');
  }finally{await client.close();}
