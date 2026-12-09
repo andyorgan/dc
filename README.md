@@ -1,6 +1,6 @@
 # Andy DC Infrastructure Standard V1.0
 
-Status: INITIAL BASELINE — 2026-12-08. Not yet a fully validated release.
+Status: V4.2 STAGED DELIVERY ACCEPTED — 2026-12-09. Existing five-device operations scope CLOSED; daily use and on-demand maintenance. Not a fully validated fresh-device release. See [closure record](evidence/2026-12-09-v42-closure.md).
 
 Purpose: five existing computers reachable through independent official and self-hosted DC channels, with repeatable onboarding of authorized new computers. This private repository is the sole canonical engineering and approved deployment asset center for all future company DC updates and optimizations, including official DC integration and self-hosted BYL DC on Mac and Windows. Existing source repositories and production endpoints stay unchanged until a separately approved migration. See [permanent repository ownership rules](AGENTS.md).
 

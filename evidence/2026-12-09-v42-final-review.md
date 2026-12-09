@@ -12,3 +12,6 @@
 ## Closure decision
 Existing fleet basic dual-channel operation: PASS. Full V4.2 Stable release: NOT ACCEPTED. Official Mac and Windows remain candidates; BYL Mac and Windows remain reference-only. Current signed BYL artifact, exact enrollment/rollback, fresh-device dual-channel acceptance, and full signed browser workflow acceptance remain outstanding. Prior safety-blocked source packaging was not retried. No forced reboot or live recovery test claimed.
 PR #1 was mergeable/CLEAN, no status checks reported; not a CI PASS. Main has not been merged. Do not mark the full branch CLOSED under the owner's conditional completion request until the remaining release gates pass or the owner explicitly approves a reduced scope. No new development scope or production changes.
+
+## Subsequent owner decision
+On 2026-12-09 the owner explicitly approved the reduced existing-fleet scope and PR #1 merge. The historical findings above remain unchanged. See [closure record](2026-12-09-v42-closure.md) for the accepted scope and deferred gates.

@@ -1,7 +1,7 @@
 # Add New Device — Andy DC Infrastructure Standard V1.0
 
 **Canonical entry point:** `andyorgan/dc/addnewdevice.md`  
-**Status:** R5 release candidates and reference bundles; full fresh-device acceptance pending. Updated 2026-12-09. See [R5 package catalog](packages/README.md).
+**Status:** V4.2 existing-fleet stage accepted; R5 release candidates and reference bundles remain unapproved for fresh-device installation. Fresh-device acceptance deferred to a separate on-demand delivery task. Updated 2026-12-09. See [closure record](evidence/2026-12-09-v42-closure.md) and [R5 package catalog](packages/README.md).
 
 ## 0. Start here
 
