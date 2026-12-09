@@ -1,0 +1,43 @@
+name: DC focused upstream failure diagnostics
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/upstream-failure-diagnostics.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            files: docker-installer-restart.test.js test-posix-native-ranges.js
+          - os: windows-latest
+            files: test-release-alpha-promotion.js
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      DESKTOP_COMMANDER_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - shell: bash
+        run: sh parity/verify-upstream.sh
+      - working-directory: upstream/desktop-commander
+        run: npm ci
+      - working-directory: upstream/desktop-commander
+        run: npm run build
+      - working-directory: upstream/desktop-commander
+        shell: bash
+        run: node test/run-all-tests.js --no-build ${{ matrix.files }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: failure-diagnostics-${{ matrix.os }}
+          path: upstream/desktop-commander/test-results/suite/

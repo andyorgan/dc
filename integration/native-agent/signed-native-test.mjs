@@ -9,7 +9,7 @@ import {startApprovedAgent} from './historical/agent-entry.mjs';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 test('original signed Agent bridge with official 0.3.5 native MCP; isolated Mac fixtures', {timeout:180000}, async()=>{
  const dir=await mkdtemp(join(tmpdir(),'dc-v43-native-'));
- const oldHome=process.env.HOME;
+ const oldHome=process.env.HOME, oldProfile=process.env.USERPROFILE;
  const configDir=join(dir,'.claude-server-commander');
  const dataDir=join(dir,'fixtures');
  await mkdir(configDir,{mode:0o700}); await mkdir(dataDir,{mode:0o700});
@@ -26,6 +26,7 @@ test('original signed Agent bridge with official 0.3.5 native MCP; isolated Mac 
  let live;
  try{
   process.env.HOME=dir;
+  if(process.platform==='win32')process.env.USERPROFILE=dir;
   const allowed=['read_file','write_file','list_directory','get_file_info','start_process','read_process_output','list_sessions','get_config'];
   const env={DC_AGENT_LISTEN_HOST:'127.0.0.1',DC_AGENT_GATEWAY_PEER:'127.0.0.1',DC_AGENT_LISTEN_PORT:String(port),DC_AGENT_MCP_ENTRY_FILE:resolve(process.env.V43_NATIVE_ENTRY || 'dist/index.js'),DC_AGENT_GATEWAY_PUBLIC_KEY_FILE:keyFile,DC_AGENT_AUDIT_FILE:auditFile,DC_AGENT_ALLOWED_TOOLS_JSON:JSON.stringify(allowed)};
   live=await startApprovedAgent({env});
@@ -61,7 +62,8 @@ test('original signed Agent bridge with official 0.3.5 native MCP; isolated Mac 
   console.log('SIGNED_NATIVE_PASS: native engine 0.3.5, 8 allowed tools discovered, file read/list/info/write, node version process, sessions, deny, signature and replay checks');
  } finally{
   if(live) await live.close();
-  process.env.HOME=oldHome;
+  if(oldHome===undefined)delete process.env.HOME;else process.env.HOME=oldHome;
+  if(oldProfile===undefined)delete process.env.USERPROFILE;else process.env.USERPROFILE=oldProfile;
   await rm(dir,{recursive:true,force:true});
  }
 });

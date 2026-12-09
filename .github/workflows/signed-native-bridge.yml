@@ -7,8 +7,12 @@ on:
 permissions:
   contents: read
 jobs:
-  signed-native-mac:
-    runs-on: macos-latest
+  signed-native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     env:
       DESKTOP_COMMANDER_DISABLE_TELEMETRY: '1'
