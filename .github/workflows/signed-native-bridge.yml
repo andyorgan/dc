@@ -1,0 +1,38 @@
+name: DC signed native bridge acceptance
+on:
+  pull_request:
+    paths:
+      - 'integration/native-agent/**'
+      - '.github/workflows/signed-native-bridge.yml'
+permissions:
+  contents: read
+jobs:
+  signed-native-mac:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    env:
+      DESKTOP_COMMANDER_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - shell: bash
+        run: |
+          sh parity/verify-upstream.sh
+          test "$(git hash-object integration/native-agent/historical/agent-core.mjs)" = d9dabfb7cb9a3c723d6f650d84b5038425c8cffe
+          test "$(git hash-object integration/native-agent/historical/agent-entry.mjs)" = 8e7b7dde6a05e41edbd28c832a4cc5d9b159bffe
+          test "$(git hash-object integration/native-agent/historical/browser-approved-agent-relay.mjs)" = b909c7648bbd12a43f88ee0cf4a546f87328dc56
+      - working-directory: upstream/desktop-commander
+        run: npm ci
+      - working-directory: upstream/desktop-commander
+        run: npm run build
+      - shell: bash
+        run: |
+          mkdir upstream/desktop-commander/.byl-native-test
+          cp -R integration/native-agent/historical integration/native-agent/signed-native-test.mjs upstream/desktop-commander/.byl-native-test/
+          cd upstream/desktop-commander
+          node --test .byl-native-test/signed-native-test.mjs
