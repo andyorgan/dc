@@ -5,6 +5,8 @@
 
 ## 0. Start here
 
+All future DC updates and optimizations belong in `andyorgan/dc`; follow [AGENTS.md](AGENTS.md). Existing source repositories and running deployments are not automatically migrated.
+
 For every new company-owned or expressly authorized Mac or Windows device, read this file first, then [AGENTS.md](AGENTS.md). Use existing approved packages and procedures. Do not rebuild DC, move existing repositories, or modify a working device just to standardize versions.
 
 Goal: independent official DC and self-hosted BYL DC, one local enrollment per channel, startup under the approved OS identity, bounded recovery, and verification of both channels. A device must be powered, connected and have the necessary user session; permanent online is not an uninterrupted uptime guarantee.

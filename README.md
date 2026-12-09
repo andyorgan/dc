@@ -2,7 +2,7 @@
 
 Status: INITIAL BASELINE — 2026-12-08. Not yet a fully validated release.
 
-Purpose: five existing computers reachable through independent official and self-hosted DC channels, with repeatable onboarding of authorized new computers. This private repository is the canonical documentation and approved deployment asset center. Existing source repositories and production endpoints stay unchanged until a separately approved migration.
+Purpose: five existing computers reachable through independent official and self-hosted DC channels, with repeatable onboarding of authorized new computers. This private repository is the sole canonical engineering and approved deployment asset center for all future company DC updates and optimizations, including official DC integration and self-hosted BYL DC on Mac and Windows. Existing source repositories and production endpoints stay unchanged until a separately approved migration. See [permanent repository ownership rules](AGENTS.md).
 
 Start with [operating standard](standards/OPERATING.md), [onboarding](runbooks/ONBOARDING.md), [Windows recovery](runbooks/WINDOWS-NPM.md), and [fleet baseline](evidence/2026-12-08.md).
 
