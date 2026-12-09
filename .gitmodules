@@ -1,0 +1,3 @@
+[submodule "upstream/desktop-commander"]
+    path = upstream/desktop-commander
+    url = https://github.com/wonderwhy-er/DesktopCommanderMCP.git

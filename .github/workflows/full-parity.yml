@@ -1,0 +1,44 @@
+name: DC full upstream parity candidate
+on:
+  pull_request:
+    paths:
+      - '.gitmodules'
+      - 'upstream/**'
+      - 'parity/**'
+      - 'productivity/**'
+      - '.github/workflows/full-parity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      DESKTOP_COMMANDER_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - shell: bash
+        run: sh parity/verify-upstream.sh
+      - run: node --test parity/compare-tools.test.mjs productivity/control.test.mjs
+      - working-directory: upstream/desktop-commander
+        run: npm ci
+      - working-directory: upstream/desktop-commander
+        run: npm run build
+      - run: node parity/probe-upstream.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-tool-catalog-${{ matrix.os }}
+          path: native-tool-catalog.json
+      - working-directory: upstream/desktop-commander
+        run: npm run test:ci
