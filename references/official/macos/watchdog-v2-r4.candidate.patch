@@ -1,0 +1,8 @@
+--- a/desktop-commander-watchdog.sh
++++ b/desktop-commander-watchdog.sh
+@@ -21,0 +22 @@
++if [ -e "$APP/desktop-commander-auth-required" ]; then log "AUTH_REQUIRED persistent hold; no-auto-restart"; exit 0; fi
+@@ -26 +26,0 @@
+-if (( AGE > 90 )); then restart_dc "supervisor-heartbeat-stale:$AGE"; exit 0; fi
+@@ -45,0 +46 @@
++if (( AGE > 90 )); then restart_dc "supervisor-heartbeat-stale:$AGE"; exit 0; fi
