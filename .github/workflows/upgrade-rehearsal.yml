@@ -40,10 +40,14 @@ jobs:
           test "$(git -C baseline-dc rev-parse HEAD)" = "${{ matrix.baseline }}"
       - working-directory: baseline-dc
         run: npm ci
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - working-directory: baseline-dc
         run: npm run build
       - working-directory: upstream/desktop-commander
         run: npm ci
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - working-directory: upstream/desktop-commander
         run: npm run build
       - run: node integration/upgrade-rehearsal/rehearse.mjs
