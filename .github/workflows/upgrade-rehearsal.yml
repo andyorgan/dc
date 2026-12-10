@@ -1,0 +1,53 @@
+name: DC isolated upgrade rollback rehearsal
+on:
+  pull_request:
+    paths:
+      - 'integration/upgrade-rehearsal/**'
+      - '.github/workflows/upgrade-rehearsal.yml'
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            baseline: 092ce0b841e86455f12e41f4dc36399a7522ecb5
+          - os: windows-latest
+            baseline: bce370e9395f5bc74eda34913e5ae1dee48df8f8
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      DESKTOP_COMMANDER_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: wonderwhy-er/DesktopCommanderMCP
+          ref: ${{ matrix.baseline }}
+          path: baseline-dc
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - shell: bash
+        run: |
+          sh parity/verify-upstream.sh
+          test "$(git -C baseline-dc rev-parse HEAD)" = "${{ matrix.baseline }}"
+      - working-directory: baseline-dc
+        run: npm ci
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - working-directory: baseline-dc
+        run: npm run build
+      - working-directory: upstream/desktop-commander
+        run: npm ci
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - working-directory: upstream/desktop-commander
+        run: npm run build
+      - run: node integration/upgrade-rehearsal/rehearse.mjs
