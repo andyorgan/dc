@@ -1,0 +1,30 @@
+name: QuickDesk scoped preflight (candidate only)
+on:
+  pull_request:
+    paths:
+      - 'integration/quickdesk-scoped/**'
+      - '.github/workflows/quickdesk-scoped-preflight.yml'
+  push:
+    branches:
+      - quickdesk-scoped-v1-candidate-20261212
+    paths:
+      - 'integration/quickdesk-scoped/**'
+      - '.github/workflows/quickdesk-scoped-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.21.0'
+      - run: node --test integration/quickdesk-scoped/preflight.test.mjs
