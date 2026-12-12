@@ -1,6 +1,8 @@
 # DC × QuickDesk — Scoped Authorization V1.0
 
 Status: CANDIDATE / NOT RELEASED / NOT DEPLOYABLE.
+
+Owner scope update (2026-12-12): [Administrator coordination mode](ADMINISTRATOR-MODE.md) supersedes the proposed separate-account/VM experiment for daily coordination. It does not supersede the non-executable preflight, existing consent, signing, or release gates. No OS-level isolation is claimed. The original low-privilege gates below remain historical requirements for any future release advertised as isolated or auto-authorized.
 Canonical repository: `andyorgan/dc`.
 Reviewed baseline: main `9f2c6866af8d6dec96adb88a69089119d288fad0`.
 
