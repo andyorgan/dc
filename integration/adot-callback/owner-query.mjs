@@ -18,7 +18,7 @@ function grant(g,now){
   return {authenticated:true,subject:g.subjectHash,sourceHandle:g.projectHandle,
     projectId:PROJECT,deviceId:DEVICE,scopes:[SCOPE],expiresAt:g.expiresAt};
 }
-export async function registerOwnerAdotQueries({server,z,resolveOwnerGrant,query,now=Date.now}){
+export async function registerOwnerAdotQueries({server,z,resolveOwnerGrant,query,validateOutput,now=Date.now}){
   if(typeof resolveOwnerGrant!=="function"||typeof query!=="function")return [];
   const scopedServer={registerTool(name,def,handler){
     server.registerTool(name,{...def,description:"Read Owner-authorized project/task evidence; not native Dot Tasks.",
@@ -31,7 +31,7 @@ export async function registerOwnerAdotQueries({server,z,resolveOwnerGrant,query
       return handler(rest);
     });
   }};
-  return registerAdotQueries({server:scopedServer,z,query,now,
+  return registerAdotQueries({server:scopedServer,z,query,now,validateOutput,
     resolveBinding:async()=>grant(await resolveOwnerGrant(PROJECT),now())});
 }
 
