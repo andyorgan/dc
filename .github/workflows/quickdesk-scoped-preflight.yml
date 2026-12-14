@@ -28,3 +28,7 @@ jobs:
         with:
           node-version: '24.21.0'
       - run: node --test integration/quickdesk-scoped/preflight.test.mjs
+      - run: node --test integration/quickdesk-scoped/cooperative-lease/target-review.test.mjs
+      - if: runner.os == 'Windows'
+        shell: powershell
+        run: ./integration/quickdesk-scoped/cooperative-lease/test-cooperative-lease.ps1
