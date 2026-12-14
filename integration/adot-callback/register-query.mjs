@@ -52,7 +52,7 @@ function output(name, a, r) {
   if (!Array.isArray(r?.[key]) || r[key].length>100) deny();
   return {[key]:r[key].map(e=>event(e,a.task_id))};
 }
-export async function registerAdotQueries({server,z,resolveBinding,query,now=Date.now}) {
+export async function registerAdotQueries({server,z,resolveBinding,query,validateOutput=output,now=Date.now}) {
   if (typeof resolveBinding !== "function" || typeof query !== "function") return [];
   let initial;
   try {initial=binding(await resolveBinding(),now());} catch {return [];}
@@ -71,7 +71,7 @@ export async function registerAdotQueries({server,z,resolveBinding,query,now=Dat
         const r=await query(Object.freeze({deviceId:DEVICE,projectId:PROJECT,sourceHandle:b.sourceHandle}),name,a);
         const end=binding(await resolveBinding(),now());
         if (end.subject!==b.subject || end.sourceHandle!==b.sourceHandle) deny();
-        return {content:[{type:"text",text:JSON.stringify(output(name,a,r))}]};
+        return {content:[{type:"text",text:JSON.stringify(validateOutput(name,a,r))}]};
       } catch {
         return {isError:true,content:[{type:"text",text:"ADOT_QUERY_DENIED_OR_UNAVAILABLE"}]};
       }
